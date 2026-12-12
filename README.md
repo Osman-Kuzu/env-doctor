@@ -12,7 +12,9 @@ empty: TOKEN
 unknown: DEBUG
 ```
 
-The command exits with status 1. It compares names and empty values in local files and never prints environment values. It does not load process environment variables.
+## How it works
+
+The command reads two dotenv-style files and compares their key names. It reports keys missing from the actual file, expected keys with empty values, and unexpected keys added to the actual file. It prints names only, so the comparison can be used in a review without exposing the values stored in either file.
 
 ## Test
 
@@ -22,4 +24,4 @@ python test_doctor.py
 
 The tool uses only the Python standard library and local files.
 
-What is not built yet is listed in [ROADMAP.md](ROADMAP.md).
+Further work is tracked in [ROADMAP.md](ROADMAP.md).
